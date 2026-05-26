@@ -170,7 +170,7 @@ class DataMart:
             return False
 
 # =============================================================================
-# 5. ANALYTICS ENGINE (ИСПРАВЛЕННЫЕ МЕТОДЫ)
+# 5. ANALYTICS ENGINE 
 # =============================================================================
 class AnalyticsEngine:
     def __init__(self, dw: DataWarehouse):
@@ -181,7 +181,6 @@ class AnalyticsEngine:
         df = df.sort_values('total_revenue', ascending=False).reset_index(drop=True)
         total = df['total_revenue'].sum()
         df['cum_pct'] = df['total_revenue'].cumsum() / total
-        # ИСПРАВЛЕНИЕ: pd.cut вместо np.select для совместимости с NumPy 2.0+
         df['group'] = pd.cut(df['cum_pct'], bins=[0, 0.8, 0.95, 1.0], labels=['A', 'B', 'C'], include_lowest=True).astype(str)
         return df[['product_id', 'total_revenue', 'group']]
 
@@ -218,7 +217,6 @@ class AnalyticsEngine:
     def plot_xyz(self):
         df = self.xyz_analysis()
         fig, ax = plt.subplots(figsize=(6,4))
-        # ИСПРАВЛЕНИЕ: добавлен hue и legend=False согласно требованиям Seaborn 0.13+
         sns.boxplot(data=df, x='group', y='cv', hue='group', palette='coolwarm', ax=ax, showfliers=False, legend=False)
         ax.set_title('XYZ-анализ: Распределение CV по группам')
         path = f'{PLOTS_DIR}/xyz_cv.png'
